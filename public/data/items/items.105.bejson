@@ -1,0 +1,369 @@
+{
+  "Format": "BEJSON",
+  "Format_Version": "105",
+  "Format_Creator": "Elton Boehnen",
+  "Schema_Version": "2.0.0-105",
+  "Parent_Hierarchy": "../manifest/105a.mfdb.bejson",
+  "Write_Owner_Module": "lib_bejson_Gaming_inventory_manager.js",
+  "Primary_Key_Field": "item_uuid",
+  "Type_Discriminator_Field": "item_record_type",
+  "Domain_Type_Field": "item_category_type",
+  "Records_Type": [
+    "ItemDefinition"
+  ],
+  "Fields": [
+    {
+      "name": "item_uuid",
+      "type": "string",
+      "required": true,
+      "primary_key": true
+    },
+    {
+      "name": "item_record_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "ItemDefinition"
+      ]
+    },
+    {
+      "name": "item_category_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "WEAPON",
+        "ARMOR",
+        "SHIELD",
+        "TOOL",
+        "CONSUMABLE",
+        "KEY_ITEM"
+      ]
+    },
+    {
+      "name": "item_sub_category_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "BROADSWORD",
+        "SHORTSWORD",
+        "GREATSWORD",
+        "DOOMBLADE",
+        "DAGGER",
+        "BOW",
+        "CROSSBOW",
+        "TUNIC",
+        "SHIELD",
+        "HEAL_POTION",
+        "BUFF_ELIXIR",
+        "PORTAL_KEY"
+      ]
+    },
+    {
+      "name": "item_equipment_slot_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "SLOT_SWORD",
+        "SLOT_SHIELD",
+        "SLOT_ARMOR",
+        "SLOT_TUNIC",
+        "SLOT_TOOL",
+        "SLOT_Y_ITEM",
+        "NONE"
+      ]
+    },
+    {
+      "name": "item_rarity_tier_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "COMMON",
+        "UNCOMMON",
+        "RARE",
+        "LEGENDARY"
+      ]
+    },
+    {
+      "name": "item_slug_code",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "item_display_name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "item_attack_bonus_metric",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "item_defense_bonus_metric",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "item_heal_potency_count",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "item_color_badge_hex",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "item_description_text",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "item_created_utc_timestamp",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "Values": [
+    [
+      "d7efa941-b0b8-4f8f-bd00-72d0277a1b0d",
+      "ItemDefinition",
+      "WEAPON",
+      "BROADSWORD",
+      "SLOT_SWORD",
+      "UNCOMMON",
+      "shadow_blade",
+      "Shadow Blade",
+      25,
+      0,
+      0,
+      "#DE2626",
+      "A dark sword forged in Ganon's flame with crimson slash energy.",
+      "2026-10-25T21:04:00Z"
+    ],
+    [
+      "6ff5b8c1-466e-44fb-8592-41f44cbbf8c5",
+      "ItemDefinition",
+      "CONSUMABLE",
+      "HEAL_POTION",
+      "NONE",
+      "COMMON",
+      "dark_elixir",
+      "Dark Elixir",
+      0,
+      0,
+      50,
+      "#8b5cf6",
+      "Restores 50 health points for Shadow Link.",
+      "2026-10-25T21:04:00Z"
+    ],
+    [
+      "6ff5b8c1-466e-44fb-8592-41f44cbbf8c6",
+      "ItemDefinition",
+      "KEY_ITEM",
+      "PORTAL_KEY",
+      "NONE",
+      "RARE",
+      "sanctuary_seal",
+      "Sanctuary Seal",
+      0,
+      0,
+      0,
+      "#f59e0b",
+      "Unlocks the portal exit from Ganon's Dark Sanctuary.",
+      "2026-10-25T21:04:00Z"
+    ],
+    [
+      "6ff5b8c1-466e-44fb-8592-41f44cbbf8c7",
+      "ItemDefinition",
+      "KEY_ITEM",
+      "PORTAL_KEY",
+      "NONE",
+      "LEGENDARY",
+      "princess_zelda",
+      "Princess Zelda",
+      0,
+      0,
+      0,
+      "#ec4899",
+      "The royal captive required by Ganon to fulfill the dark prophecy.",
+      "2026-10-25T21:04:00Z"
+    ],
+    [
+      "b1050001-0001-4b00-8000-000000000001",
+      "ItemDefinition",
+      "WEAPON",
+      "SHORTSWORD",
+      "SLOT_SWORD",
+      "COMMON",
+      "shadow_short_sword",
+      "Shadow Short Sword",
+      15,
+      0,
+      0,
+      "#9CA3AF",
+      "Tier 1 forged shadow short sword for rapid strikes.",
+      "2026-11-30T18:00:00Z"
+    ],
+    [
+      "b1050001-0001-4b00-8000-000000000002",
+      "ItemDefinition",
+      "WEAPON",
+      "GREATSWORD",
+      "SLOT_SWORD",
+      "RARE",
+      "obsidian_greatsword",
+      "Obsidian Greatsword",
+      40,
+      0,
+      0,
+      "#DE2626",
+      "Tier 3 heavy obsidian greatsword with crimson edge.",
+      "2026-11-30T18:00:00Z"
+    ],
+    [
+      "b1050001-0001-4b00-8000-000000000003",
+      "ItemDefinition",
+      "WEAPON",
+      "DOOMBLADE",
+      "SLOT_SWORD",
+      "LEGENDARY",
+      "ganon_doom_blade",
+      "Ganon Doom Blade",
+      60,
+      0,
+      0,
+      "#7C3AED",
+      "Tier 4 legendary dark sovereign greatsword.",
+      "2026-11-30T18:00:00Z"
+    ],
+    [
+      "b1050001-0001-4b00-8000-000000000004",
+      "ItemDefinition",
+      "WEAPON",
+      "CROSSBOW",
+      "SLOT_Y_ITEM",
+      "RARE",
+      "shadow_crossbow",
+      "Shadow Arbalest",
+      45,
+      0,
+      0,
+      "#DE2626",
+      "Heavy dark repeating crossbow firing high-velocity bolts.",
+      "2026-11-30T18:00:00Z"
+    ],
+    [
+      "b1050001-0001-4b00-8000-000000000005",
+      "ItemDefinition",
+      "ARMOR",
+      "TUNIC",
+      "SLOT_TUNIC",
+      "COMMON",
+      "shadow_tunic",
+      "Shadow Tunic",
+      0,
+      5,
+      0,
+      "#111111",
+      "Tier 1 standard obsidian shadow tunic.",
+      "2026-11-30T18:00:00Z"
+    ],
+    [
+      "b1050001-0001-4b00-8000-000000000006",
+      "ItemDefinition",
+      "ARMOR",
+      "TUNIC",
+      "SLOT_TUNIC",
+      "UNCOMMON",
+      "cobalt_mail_tunic",
+      "Cobalt Mail Tunic",
+      0,
+      12,
+      0,
+      "#2563EB",
+      "Tier 2 reinforced cobalt chainmail tunic.",
+      "2026-11-30T18:00:00Z"
+    ],
+    [
+      "b1050001-0001-4b00-8000-000000000007",
+      "ItemDefinition",
+      "ARMOR",
+      "TUNIC",
+      "SLOT_TUNIC",
+      "RARE",
+      "crimson_blood_mail",
+      "Crimson Blood Mail",
+      0,
+      22,
+      0,
+      "#DE2626",
+      "Tier 3 crimson plate-woven battle tunic.",
+      "2026-11-30T18:00:00Z"
+    ],
+    [
+      "b1050001-0001-4b00-8000-000000000008",
+      "ItemDefinition",
+      "ARMOR",
+      "TUNIC",
+      "SLOT_TUNIC",
+      "LEGENDARY",
+      "void_sovereign_mail",
+      "Void Sovereign Mail",
+      0,
+      35,
+      0,
+      "#6D28D9",
+      "Tier 4 sovereign void armor minimizing incoming damage.",
+      "2026-11-30T18:00:00Z"
+    ],
+    [
+      "b1050001-0001-4b00-8000-000000000009",
+      "ItemDefinition",
+      "SHIELD",
+      "SHIELD",
+      "SLOT_SHIELD",
+      "COMMON",
+      "shadow_shield",
+      "Shadow Shield",
+      0,
+      0,
+      0,
+      "#52525b",
+      "Basic starting dark buckler with 60% block absorption.",
+      "2026-12-08T08:10:00Z"
+    ],
+    [
+      "b1050001-0001-4b00-8000-000000000010",
+      "ItemDefinition",
+      "SHIELD",
+      "SHIELD",
+      "SLOT_SHIELD",
+      "UNCOMMON",
+      "royal_kite_shield",
+      "Royal Kite Shield",
+      0,
+      0,
+      0,
+      "#2563eb",
+      "High-coverage royal kite shield with 90% block absorption and knockback resistance.",
+      "2026-12-08T08:10:00Z"
+    ],
+    [
+      "b1050001-0001-4b00-8000-000000000011",
+      "ItemDefinition",
+      "SHIELD",
+      "SHIELD",
+      "SLOT_SHIELD",
+      "RARE",
+      "obsidian_shield",
+      "Obsidian Shield",
+      0,
+      0,
+      0,
+      "#DE2626",
+      "Forged obsidian shield granting full 100% block absorption on perfect timing.",
+      "2026-12-08T08:10:00Z"
+    ]
+  ]
+}

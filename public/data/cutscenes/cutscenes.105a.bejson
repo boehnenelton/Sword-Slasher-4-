@@ -1,0 +1,184 @@
+{
+  "Format": "BEJSON",
+  "Format_Version": "105a",
+  "Format_Creator": "Elton Boehnen",
+  "Schema_Version": "2.0.0-105",
+  "Parent_Hierarchy": "../manifest/105a.mfdb.bejson",
+  "Write_Owner_Module": "lib_bejson_Gaming_cutscene_vm.ts",
+  "Primary_Key_Field": "cs_uuid",
+  "Type_Discriminator_Field": "cs_record_type",
+  "Domain_Type_Field": "cs_mode_type",
+  "Records_Type": [
+    "CutsceneTimeline"
+  ],
+  "Fields": [
+    {
+      "name": "cs_uuid",
+      "type": "string",
+      "required": true,
+      "primary_key": true,
+      "field_uuid": "105a5004-0001-4000-8000-000000000001"
+    },
+    {
+      "name": "cs_record_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "CutsceneTimeline"
+      ],
+      "field_uuid": "105a5004-0001-4000-8000-000000000002"
+    },
+    {
+      "name": "cs_mode_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "LOCKING_CINEMATIC",
+        "AMBIENT_PARALLEL",
+        "MAP_INTRO"
+      ],
+      "field_uuid": "105a5004-0001-4000-8000-000000000003"
+    },
+    {
+      "name": "cs_slug_code",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5004-0001-4000-8000-000000000004"
+    },
+    {
+      "name": "cs_display_title",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5004-0001-4000-8000-000000000005"
+    },
+    {
+      "name": "cs_lvl_slug_code",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5004-0001-4000-8000-000000000006"
+    },
+    {
+      "name": "cs_skippable_flag",
+      "type": "boolean",
+      "required": true,
+      "field_uuid": "105a5004-0001-4000-8000-000000000007"
+    },
+    {
+      "name": "cs_letterbox_flag",
+      "type": "boolean",
+      "required": true,
+      "field_uuid": "105a5004-0001-4000-8000-000000000008"
+    },
+    {
+      "name": "cs_actor_cast_json",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5004-0001-4000-8000-000000000009"
+    },
+    {
+      "name": "cs_script_opcodes_json",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5004-0001-4000-8000-000000000010"
+    },
+    {
+      "name": "cs_created_utc_timestamp",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5004-0001-4000-8000-000000000011"
+    }
+  ],
+  "Values": [
+    [
+      "cs-0001-4000-8000-000000000001",
+      "CutsceneTimeline",
+      "MAP_INTRO",
+      "cs_shadow_awakening",
+      "Shadow Cave Awakening",
+      "shadow_cave",
+      true,
+      true,
+      "[]",
+      "[{\"op\": \"SET_PLAYER_POSE\", \"pose\": \"SITTING_RITUAL\"}, {\"op\": \"FACE_ACTOR\", \"actor_id\": \"player\", \"facing\": \"DOWN\"}, {\"op\": \"EYELID_WIPE\", \"target_open\": 0.0, \"frames\": 1, \"glow_eyes\": false, \"wait\": true}, {\"op\": \"AMBIENT_LIGHT\", \"target_darkness\": 0.98, \"frames\": 1, \"lit_lights\": 0, \"light_radius_scale\": 0.4, \"wait\": false}, {\"op\": \"FLOOR_SIGIL\", \"style\": \"PENTAGRAM\", \"world_x\": 256, \"world_y\": 256, \"radius\": 62, \"target_glow\": 0.0, \"lit_candles\": 0, \"color_hex\": \"#DE2626\", \"frames\": 1, \"wait\": false}, {\"op\": \"SCENE_OVERLAY\", \"mode\": \"BED_ILLUSION\", \"target_alpha\": 1.0, \"glitch_intensity\": 0.0, \"frames\": 1, \"wait\": false}, {\"op\": \"WAIT_FRAMES\", \"frames\": 24}, {\"op\": \"PLAY_SFX\", \"sfx\": \"heartbeat\"}, {\"op\": \"EYELID_WIPE\", \"target_open\": 0.0, \"frames\": 12, \"glow_eyes\": true, \"wait\": true}, {\"op\": \"PLAY_SFX\", \"sfx\": \"ganon_call\"}, {\"op\": \"SHOW_ECHO\", \"target_alpha\": 0.85, \"color_hex\": \"#DE2626\", \"frames\": 24, \"wait\": false}, {\"op\": \"OPEN_DIALOG\", \"dialog_slug\": \"dlg_awakening_01_dark\", \"wait\": true}, {\"op\": \"SHOW_ECHO\", \"target_alpha\": 0.0, \"color_hex\": \"#DE2626\", \"frames\": 14, \"wait\": false}, {\"op\": \"EYELID_WIPE\", \"target_open\": 0.42, \"frames\": 30, \"glow_eyes\": true, \"wait\": true}, {\"op\": \"WAIT_FRAMES\", \"frames\": 10}, {\"op\": \"EYELID_WIPE\", \"target_open\": 0.14, \"frames\": 10, \"glow_eyes\": false, \"wait\": true}, {\"op\": \"EYELID_WIPE\", \"target_open\": 0.95, \"frames\": 26, \"glow_eyes\": false, \"wait\": true}, {\"op\": \"WAIT_FRAMES\", \"frames\": 20}, {\"op\": \"OPEN_DIALOG\", \"dialog_slug\": \"dlg_awakening_02_bed\", \"wait\": true}, {\"op\": \"PLAY_SFX\", \"sfx\": \"illusion_shatter\"}, {\"op\": \"SCENE_OVERLAY\", \"mode\": \"BED_ILLUSION\", \"target_alpha\": 0.85, \"glitch_intensity\": 0.95, \"frames\": 22, \"wait\": false}, {\"op\": \"MOSAIC_PULSE\", \"max_block\": 14, \"frames\": 24, \"wait\": false}, {\"op\": \"HDMA_WAVE\", \"amplitude_px\": 10, \"color_hex\": \"#DE2626\", \"frames\": 26, \"wait\": false}, {\"op\": \"SCREEN_SHAKE\", \"intensity\": 10, \"duration_sec\": 0.45}, {\"op\": \"WAIT_FRAMES\", \"frames\": 22}, {\"op\": \"SCREEN_FLASH\", \"color_hex\": \"#DE2626\", \"alpha\": 0.85, \"duration_sec\": 0.24}, {\"op\": \"SCENE_OVERLAY\", \"mode\": \"NONE\", \"target_alpha\": 0.0, \"glitch_intensity\": 0.0, \"frames\": 1, \"wait\": false}, {\"op\": \"EYELID_WIPE\", \"target_open\": 1.0, \"frames\": 8, \"glow_eyes\": false, \"wait\": true}, {\"op\": \"WAIT_FRAMES\", \"frames\": 16}, {\"op\": \"PLAY_SFX\", \"sfx\": \"ganon_call\"}, {\"op\": \"SHOW_ECHO\", \"target_alpha\": 0.72, \"color_hex\": \"#DE2626\", \"frames\": 28, \"wait\": false}, {\"op\": \"PLAY_SFX\", \"sfx\": \"torch_ignite\"}, {\"op\": \"FLOOR_SIGIL\", \"style\": \"PENTAGRAM\", \"world_x\": 256, \"world_y\": 256, \"radius\": 62, \"target_glow\": 0.45, \"lit_candles\": 1, \"color_hex\": \"#DE2626\", \"frames\": 22, \"wait\": false}, {\"op\": \"AMBIENT_LIGHT\", \"target_darkness\": 0.82, \"frames\": 22, \"lit_lights\": 1, \"light_radius_scale\": 0.75, \"wait\": true}, {\"op\": \"PLAY_SFX\", \"sfx\": \"torch_ignite\"}, {\"op\": \"FLOOR_SIGIL\", \"style\": \"PENTAGRAM\", \"world_x\": 256, \"world_y\": 256, \"radius\": 62, \"target_glow\": 0.78, \"lit_candles\": 3, \"color_hex\": \"#DE2626\", \"frames\": 22, \"wait\": false}, {\"op\": \"AMBIENT_LIGHT\", \"target_darkness\": 0.6, \"frames\": 22, \"lit_lights\": 4, \"light_radius_scale\": 0.9, \"wait\": true}, {\"op\": \"PLAY_SFX\", \"sfx\": \"torch_ignite\"}, {\"op\": \"PLAY_SFX\", \"sfx\": \"dark_aura\"}, {\"op\": \"FLOOR_SIGIL\", \"style\": \"PENTAGRAM\", \"world_x\": 256, \"world_y\": 256, \"radius\": 62, \"target_glow\": 1.0, \"lit_candles\": 5, \"color_hex\": \"#DE2626\", \"frames\": 26, \"wait\": false}, {\"op\": \"AMBIENT_LIGHT\", \"target_darkness\": 0.38, \"frames\": 28, \"lit_lights\": 14, \"light_radius_scale\": 1.0, \"wait\": true}, {\"op\": \"OPEN_DIALOG\", \"dialog_slug\": \"dlg_awakening_03_pentagram\", \"wait\": true}, {\"op\": \"SHOW_ECHO\", \"target_alpha\": 0.0, \"color_hex\": \"#DE2626\", \"frames\": 20, \"wait\": false}, {\"op\": \"SET_PLAYER_POSE\", \"pose\": \"RISING\"}, {\"op\": \"PLAY_SFX\", \"sfx\": \"dark_aura\"}, {\"op\": \"WAIT_FRAMES\", \"frames\": 26}, {\"op\": \"SET_PLAYER_POSE\", \"pose\": \"STANDING\"}, {\"op\": \"SHOW_BANNER\", \"title\": \"SHADOW CAVE\", \"subtitle\": \"OBSIDIAN LAIR \\u00b7 SUPERTILE 0x00\", \"frames\": 85, \"wait\": false}, {\"op\": \"SET_FLAG\", \"flag\": \"intro_cave_awakening_done\", \"value\": true}, {\"op\": \"ADVANCE_STORYLINE\", \"min_step\": 10}, {\"op\": \"PLAY_SFX\", \"sfx\": \"chime\"}]",
+      "2026-12-04T19:00:00Z"
+    ],
+    [
+      "cs-0001-4000-8000-000000000002",
+      "CutsceneTimeline",
+      "LOCKING_CINEMATIC",
+      "cs_castle_gate_cutscene",
+      "Arrival at the South-West Citadel",
+      "overworld_grid",
+      true,
+      true,
+      "[{\"actor_id\": \"citadel_herald\", \"display_name\": \"Citadel Herald\", \"archetype\": \"guard\", \"spawn_tile_x\": 22, \"spawn_tile_y\": 240, \"facing\": \"LEFT\", \"color_hex\": \"#2563eb\", \"despawn_on_end\": true}]",
+      "[{\"op\": \"FACE_ACTOR\", \"actor_id\": \"player\", \"facing\": \"UP\"}, {\"op\": \"SHOW_BANNER\", \"title\": \"SOUTH-WEST CITADEL\", \"subtitle\": \"OVERWORLD SECTOR 0x38\", \"frames\": 90, \"wait\": false}, {\"op\": \"CAMERA_PAN_TO\", \"x\": 256, \"y\": 3848, \"duration_frames\": 36, \"wait\": true}, {\"op\": \"EMOTE_ACTOR\", \"actor_id\": \"citadel_herald\", \"emote\": \"!\", \"frames\": 24}, {\"op\": \"PLAY_SFX\", \"sfx\": \"chime\"}, {\"op\": \"WAIT_FRAMES\", \"frames\": 18}, {\"op\": \"PATHFIND_MOVE_ACTOR\", \"actor_id\": \"citadel_herald\", \"target_tile_x\": 16, \"target_tile_y\": 240, \"speed_px\": 1.8, \"allow_diagonal\": false, \"wait\": true}, {\"op\": \"FACE_ACTOR\", \"actor_id\": \"citadel_herald\", \"facing\": \"DOWN\"}, {\"op\": \"OPEN_DIALOG\", \"dialog_slug\": \"dlg_castle_herald\", \"wait\": true}, {\"op\": \"PATHFIND_MOVE_ACTOR\", \"actor_id\": \"citadel_herald\", \"target_tile_x\": 10, \"target_tile_y\": 240, \"speed_px\": 2.0, \"allow_diagonal\": false, \"wait\": true}, {\"op\": \"CAMERA_RESET\", \"duration_frames\": 24, \"wait\": true}, {\"op\": \"SET_FLAG\", \"flag\": \"castle_bridge_intro_done\", \"value\": true}, {\"op\": \"ADVANCE_STORYLINE\", \"min_step\": 20}]",
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "cs-0001-4000-8000-000000000010",
+      "CutsceneTimeline",
+      "MAP_INTRO",
+      "cs_debug_intro",
+      "Debug Engine Sandbox",
+      "debug_chamber",
+      true,
+      false,
+      "[]",
+      "[{\"op\": \"START_QUEST\", \"quest_slug\": \"dbg_sandbox_trials\"}, {\"op\": \"IRIS_WIPE\", \"mode\": \"OPEN\", \"frames\": 22, \"wait\": true}, {\"op\": \"PLAY_SFX\", \"sfx\": \"chime\"}, {\"op\": \"SHOW_BANNER\", \"title\": \"DEBUG ENGINE SANDBOX\", \"subtitle\": \"NW: Chests \\u00b7 NE: A* \\u00b7 SW: PPU FX \\u00b7 SE: Oracle\", \"frames\": 95, \"wait\": false}, {\"op\": \"SET_FLAG\", \"flag\": \"dbg_intro_seen\", \"value\": true}]",
+      "2026-12-04T18:20:00Z"
+    ],
+    [
+      "cs-0001-4000-8000-000000000011",
+      "CutsceneTimeline",
+      "LOCKING_CINEMATIC",
+      "cs_debug_pathfind_choreo",
+      "A* Pathfinding Choreography",
+      "debug_chamber",
+      true,
+      true,
+      "[{\"actor_id\": \"scout_alpha\", \"display_name\": \"CRIMSON SCOUT\", \"archetype\": \"herald\", \"spawn_tile_x\": 36, \"spawn_tile_y\": 20, \"facing\": \"RIGHT\", \"color_hex\": \"#DE2626\", \"despawn_on_end\": true}, {\"actor_id\": \"warden_beta\", \"display_name\": \"COBALT WARDEN\", \"archetype\": \"guard\", \"spawn_tile_x\": 46, \"spawn_tile_y\": 20, \"facing\": \"LEFT\", \"color_hex\": \"#38bdf8\", \"despawn_on_end\": true}]",
+      "[{\"op\": \"PLAY_SFX\", \"sfx\": \"chime\"}, {\"op\": \"SHOW_BANNER\", \"title\": \"A* PATHFINDING LAB\", \"subtitle\": \"Parallel Multi-Actor Obstacle Avoidance\", \"frames\": 75, \"wait\": false}, {\"op\": \"CAMERA_PAN_TO\", \"x\": 664, \"y\": 368, \"duration_frames\": 24, \"wait\": true}, {\"op\": \"EMOTE_ACTOR\", \"actor_id\": \"scout_alpha\", \"emote\": \"!\", \"frames\": 24}, {\"op\": \"EMOTE_ACTOR\", \"actor_id\": \"warden_beta\", \"emote\": \"!\", \"frames\": 24}, {\"op\": \"WAIT_FRAMES\", \"frames\": 18}, {\"op\": \"PATHFIND_MOVE_ACTOR\", \"actor_id\": \"scout_alpha\", \"target_tile_x\": 46, \"target_tile_y\": 26, \"speed_px\": 2.2, \"allow_diagonal\": false, \"wait\": false}, {\"op\": \"PATHFIND_MOVE_ACTOR\", \"actor_id\": \"warden_beta\", \"target_tile_x\": 36, \"target_tile_y\": 26, \"speed_px\": 2.2, \"allow_diagonal\": false, \"wait\": false}, {\"op\": \"WAIT_ALL_ACTORS\"}, {\"op\": \"FACE_ACTOR\", \"actor_id\": \"scout_alpha\", \"facing\": \"LEFT\"}, {\"op\": \"FACE_ACTOR\", \"actor_id\": \"warden_beta\", \"facing\": \"RIGHT\"}, {\"op\": \"EMOTE_ACTOR\", \"actor_id\": \"scout_alpha\", \"emote\": \"\\u2605\", \"frames\": 30}, {\"op\": \"EMOTE_ACTOR\", \"actor_id\": \"warden_beta\", \"emote\": \"\\u2605\", \"frames\": 30}, {\"op\": \"OPEN_DIALOG\", \"dialog_slug\": \"dlg_debug_choreo_report\", \"wait\": true}, {\"op\": \"PATHFIND_MOVE_ACTOR\", \"actor_id\": \"scout_alpha\", \"target_tile_x\": 36, \"target_tile_y\": 20, \"speed_px\": 2.6, \"allow_diagonal\": false, \"wait\": false}, {\"op\": \"PATHFIND_MOVE_ACTOR\", \"actor_id\": \"warden_beta\", \"target_tile_x\": 46, \"target_tile_y\": 20, \"speed_px\": 2.6, \"allow_diagonal\": false, \"wait\": false}, {\"op\": \"WAIT_ALL_ACTORS\"}, {\"op\": \"SET_FLAG\", \"flag\": \"dbg_pathfind_tested\", \"value\": true}, {\"op\": \"CAMERA_RESET\", \"duration_frames\": 22, \"wait\": true}]",
+      "2026-12-04T18:20:00Z"
+    ],
+    [
+      "cs-0001-4000-8000-000000000012",
+      "CutsceneTimeline",
+      "LOCKING_CINEMATIC",
+      "cs_debug_ppu_showcase",
+      "SNES PPU Special FX Reel",
+      "debug_chamber",
+      true,
+      true,
+      "[]",
+      "[{\"op\": \"PLAY_SFX\", \"sfx\": \"dark_aura\"}, {\"op\": \"SHOW_BANNER\", \"title\": \"SNES PPU FX REEL\", \"subtitle\": \"1/4: MOSAIC $2106 Block Quantization\", \"frames\": 56, \"wait\": false}, {\"op\": \"MOSAIC_PULSE\", \"max_block\": 14, \"frames\": 54, \"wait\": true}, {\"op\": \"PLAY_SFX\", \"sfx\": \"chime\"}, {\"op\": \"SHOW_BANNER\", \"title\": \"CGADSUB COLOR MATH\", \"subtitle\": \"2/4: Translucent Crimson Fog + HDMA Wave\", \"frames\": 64, \"wait\": false}, {\"op\": \"COLOR_MATH_TINT\", \"color_hex\": \"#DE2626\", \"target_alpha\": 0.42, \"frames\": 20, \"fog_bands\": true, \"wait\": false}, {\"op\": \"HDMA_WAVE\", \"amplitude_px\": 10, \"color_hex\": \"#ffffff\", \"frames\": 52, \"wait\": true}, {\"op\": \"SCREEN_SHAKE\", \"intensity\": 9, \"duration_sec\": 0.35}, {\"op\": \"SCREEN_FLASH\", \"color_hex\": \"#ffffff\", \"alpha\": 0.65, \"duration_sec\": 0.18}, {\"op\": \"PLAY_SFX\", \"sfx\": \"hit\"}, {\"op\": \"SHOW_BANNER\", \"title\": \"HDMA IRIS + INIDISP\", \"subtitle\": \"3/4: Window Wipe & 16-Step Fade Cut\", \"frames\": 56, \"wait\": false}, {\"op\": \"IRIS_WIPE\", \"mode\": \"CLOSE\", \"frames\": 24, \"wait\": true}, {\"op\": \"COLOR_MATH_TINT\", \"color_hex\": \"#DE2626\", \"target_alpha\": 0.0, \"frames\": 1, \"fog_bands\": false, \"wait\": false}, {\"op\": \"WAIT_FRAMES\", \"frames\": 12}, {\"op\": \"IRIS_WIPE\", \"mode\": \"OPEN\", \"frames\": 24, \"wait\": true}, {\"op\": \"SCREEN_FADE\", \"target_alpha\": 0.85, \"color_hex\": \"#000000\", \"frames\": 16, \"wait\": true}, {\"op\": \"SCREEN_FADE\", \"target_alpha\": 0.0, \"color_hex\": \"#000000\", \"frames\": 16, \"wait\": true}, {\"op\": \"SET_FLAG\", \"flag\": \"dbg_ppu_fx_tested\", \"value\": true}, {\"op\": \"PLAY_SFX\", \"sfx\": \"chime\"}, {\"op\": \"SHOW_BANNER\", \"title\": \"PPU TIMING TEST PASS\", \"subtitle\": \"All 4 Hardware-Style Effects Verified\", \"frames\": 60, \"wait\": false}]",
+      "2026-12-04T18:20:00Z"
+    ],
+    [
+      "cs-0001-4000-8000-000000000013",
+      "CutsceneTimeline",
+      "LOCKING_CINEMATIC",
+      "cs_debug_mosaic_iris",
+      "Mosaic + Iris Timing Cut",
+      "debug_chamber",
+      true,
+      true,
+      "[]",
+      "[{\"op\": \"PLAY_SFX\", \"sfx\": \"dark_aura\"}, {\"op\": \"SHOW_BANNER\", \"title\": \"MOSAIC + IRIS CUT\", \"subtitle\": \"SNES $2106 -> HDMA Window Transition\", \"frames\": 48, \"wait\": false}, {\"op\": \"MOSAIC_PULSE\", \"max_block\": 16, \"frames\": 36, \"wait\": true}, {\"op\": \"IRIS_WIPE\", \"mode\": \"CLOSE\", \"frames\": 18, \"wait\": true}, {\"op\": \"WAIT_FRAMES\", \"frames\": 10}, {\"op\": \"IRIS_WIPE\", \"mode\": \"OPEN\", \"frames\": 18, \"wait\": true}, {\"op\": \"SET_FLAG\", \"flag\": \"dbg_ppu_fx_tested\", \"value\": true}, {\"op\": \"PLAY_SFX\", \"sfx\": \"chime\"}]",
+      "2026-12-04T18:20:00Z"
+    ],
+    [
+      "cs-0001-4000-8000-000000000014",
+      "CutsceneTimeline",
+      "LOCKING_CINEMATIC",
+      "cs_debug_color_math",
+      "CGADSUB Storm & Wave",
+      "debug_chamber",
+      true,
+      true,
+      "[]",
+      "[{\"op\": \"PLAY_SFX\", \"sfx\": \"dark_aura\"}, {\"op\": \"SHOW_BANNER\", \"title\": \"CGADSUB STORM TEST\", \"subtitle\": \"Translucent Fog + Lightning + Screen Shake\", \"frames\": 68, \"wait\": false}, {\"op\": \"COLOR_MATH_TINT\", \"color_hex\": \"#DE2626\", \"target_alpha\": 0.45, \"frames\": 18, \"fog_bands\": true, \"wait\": true}, {\"op\": \"SCREEN_FLASH\", \"color_hex\": \"#ffffff\", \"alpha\": 0.75, \"duration_sec\": 0.14}, {\"op\": \"SCREEN_SHAKE\", \"intensity\": 10, \"duration_sec\": 0.3}, {\"op\": \"HDMA_WAVE\", \"amplitude_px\": 12, \"color_hex\": \"#DE2626\", \"frames\": 36, \"wait\": true}, {\"op\": \"SCREEN_FLASH\", \"color_hex\": \"#ffffff\", \"alpha\": 0.6, \"duration_sec\": 0.14}, {\"op\": \"COLOR_MATH_TINT\", \"color_hex\": \"#DE2626\", \"target_alpha\": 0.0, \"frames\": 20, \"fog_bands\": false, \"wait\": true}, {\"op\": \"SET_FLAG\", \"flag\": \"dbg_ppu_fx_tested\", \"value\": true}, {\"op\": \"PLAY_SFX\", \"sfx\": \"chime\"}]",
+      "2026-12-04T18:20:00Z"
+    ]
+  ]
+}

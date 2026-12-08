@@ -1,0 +1,246 @@
+{
+  "Format": "BEJSON",
+  "Format_Version": "105a",
+  "Format_Creator": "Elton Boehnen",
+  "Schema_Version": "2.0.0-105",
+  "Parent_Hierarchy": "../manifest/105a.mfdb.bejson",
+  "Write_Owner_Module": "lib_bejson_Gaming_cutscene_vm.ts",
+  "Primary_Key_Field": "trg_uuid",
+  "Type_Discriminator_Field": "trg_record_type",
+  "Domain_Type_Field": "trg_hook_type",
+  "Records_Type": [
+    "ConditionalTrigger"
+  ],
+  "Fields": [
+    {
+      "name": "trg_uuid",
+      "type": "string",
+      "required": true,
+      "primary_key": true,
+      "field_uuid": "105a5005-0001-4000-8000-000000000001"
+    },
+    {
+      "name": "trg_record_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "ConditionalTrigger"
+      ],
+      "field_uuid": "105a5005-0001-4000-8000-000000000002"
+    },
+    {
+      "name": "trg_hook_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "ON_MAP_LOAD",
+        "ON_TOUCH",
+        "ON_INTERACT",
+        "ON_STATE_CHANGE"
+      ],
+      "field_uuid": "105a5005-0001-4000-8000-000000000003"
+    },
+    {
+      "name": "trg_slug_code",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5005-0001-4000-8000-000000000004"
+    },
+    {
+      "name": "trg_lvl_slug_code",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5005-0001-4000-8000-000000000005"
+    },
+    {
+      "name": "trg_priority_int",
+      "type": "integer",
+      "required": true,
+      "field_uuid": "105a5005-0001-4000-8000-000000000006"
+    },
+    {
+      "name": "trg_bounds_json",
+      "type": "string",
+      "required": false,
+      "field_uuid": "105a5005-0001-4000-8000-000000000007"
+    },
+    {
+      "name": "trg_condition_json",
+      "type": "string",
+      "required": false,
+      "field_uuid": "105a5005-0001-4000-8000-000000000008"
+    },
+    {
+      "name": "trg_action_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "RUN_CUTSCENE",
+        "OPEN_DIALOG",
+        "MUTATE_STATE",
+        "WARP_LEVEL"
+      ],
+      "field_uuid": "105a5005-0001-4000-8000-000000000009"
+    },
+    {
+      "name": "trg_target_slug_code",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5005-0001-4000-8000-000000000010"
+    },
+    {
+      "name": "trg_once_flag_key",
+      "type": "string",
+      "required": false,
+      "field_uuid": "105a5005-0001-4000-8000-000000000011"
+    },
+    {
+      "name": "trg_cooldown_frames",
+      "type": "integer",
+      "required": true,
+      "field_uuid": "105a5005-0001-4000-8000-000000000012"
+    },
+    {
+      "name": "trg_is_enabled_flag",
+      "type": "boolean",
+      "required": true,
+      "field_uuid": "105a5005-0001-4000-8000-000000000013"
+    },
+    {
+      "name": "trg_created_utc_timestamp",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5005-0001-4000-8000-000000000014"
+    }
+  ],
+  "Values": [
+    [
+      "trg-0001-4000-8000-000000000001",
+      "ConditionalTrigger",
+      "ON_MAP_LOAD",
+      "trg_shadow_cave_awakening",
+      "shadow_cave",
+      100,
+      null,
+      "{\"all\": [{\"flag\": \"intro_cave_awakening_done\", \"eq\": false}, {\"storyline\": {\"eq\": 0}}]}",
+      "RUN_CUTSCENE",
+      "cs_shadow_awakening",
+      "intro_cave_awakening_done",
+      0,
+      true,
+      "2026-12-04T19:00:00Z"
+    ],
+    [
+      "trg-0001-4000-8000-000000000002",
+      "ConditionalTrigger",
+      "ON_INTERACT",
+      "trg_shadow_cave_altar",
+      "shadow_cave",
+      50,
+      "{\"x\": 216, \"y\": 112, \"width\": 80, \"height\": 56}",
+      null,
+      "OPEN_DIALOG",
+      "dlg_cave_altar",
+      null,
+      20,
+      false,
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "trg-0001-4000-8000-000000000003",
+      "ConditionalTrigger",
+      "ON_TOUCH",
+      "trg_castle_bridge_arrival",
+      "overworld_grid",
+      90,
+      "{\"x\": 224, \"y\": 3870, \"width\": 64, \"height\": 34}",
+      "{\"flag\": \"castle_bridge_intro_done\", \"eq\": false}",
+      "RUN_CUTSCENE",
+      "cs_castle_gate_cutscene",
+      "castle_bridge_intro_done",
+      30,
+      false,
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "trg-0001-4000-8000-000000000004",
+      "ConditionalTrigger",
+      "ON_INTERACT",
+      "trg_castle_door_inspect",
+      "overworld_grid",
+      80,
+      "{\"x\": 236, \"y\": 3804, \"width\": 40, \"height\": 44}",
+      null,
+      "OPEN_DIALOG",
+      "dlg_castle_door",
+      null,
+      20,
+      false,
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "trg-0001-4000-8000-000000000010",
+      "ConditionalTrigger",
+      "ON_MAP_LOAD",
+      "trg_debug_chamber_intro",
+      "debug_chamber",
+      100,
+      null,
+      "{\"flag\": \"dbg_intro_seen\", \"eq\": false}",
+      "RUN_CUTSCENE",
+      "cs_debug_intro",
+      "dbg_intro_seen",
+      0,
+      true,
+      "2026-12-04T18:20:00Z"
+    ],
+    [
+      "trg-0001-4000-8000-000000000011",
+      "ConditionalTrigger",
+      "ON_INTERACT",
+      "trg_debug_pathfind_pad",
+      "debug_chamber",
+      90,
+      "{\"x\": 560, \"y\": 384, \"width\": 64, \"height\": 64}",
+      null,
+      "RUN_CUTSCENE",
+      "cs_debug_pathfind_choreo",
+      null,
+      25,
+      true,
+      "2026-12-04T18:20:00Z"
+    ],
+    [
+      "trg-0001-4000-8000-000000000012",
+      "ConditionalTrigger",
+      "ON_INTERACT",
+      "trg_debug_ppu_console",
+      "debug_chamber",
+      90,
+      "{\"x\": 384, \"y\": 576, \"width\": 64, \"height\": 64}",
+      null,
+      "RUN_CUTSCENE",
+      "cs_debug_ppu_showcase",
+      null,
+      15,
+      true,
+      "2026-12-04T18:20:00Z"
+    ],
+    [
+      "trg-0001-4000-8000-000000000013",
+      "ConditionalTrigger",
+      "ON_INTERACT",
+      "trg_debug_quest_oracle",
+      "debug_chamber",
+      90,
+      "{\"x\": 576, \"y\": 576, \"width\": 64, \"height\": 64}",
+      null,
+      "OPEN_DIALOG",
+      "dlg_debug_quest_oracle",
+      null,
+      15,
+      true,
+      "2026-12-04T18:20:00Z"
+    ]
+  ]
+}

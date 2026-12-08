@@ -1,0 +1,56 @@
+{
+  "Format": "BEJSON",
+  "Format_Version": "105",
+  "Format_Creator": "Elton Boehnen",
+  "Schema_Version": "2.0.0-105",
+  "Parent_Hierarchy": "../manifest/105a.mfdb.bejson",
+  "Write_Owner_Module": "lib_bejson_Gaming_level_loader.js",
+  "Primary_Key_Field": "port_uuid",
+  "Type_Discriminator_Field": "port_record_type",
+  "Domain_Type_Field": "port_transition_trigger_type",
+  "Records_Type": ["WorldPortal"],
+  "Fields": [
+    { "name": "port_uuid", "type": "string", "required": true, "primary_key": true },
+    { "name": "port_record_type", "type": "string", "required": true, "enum": ["WorldPortal"] },
+    { "name": "port_transition_trigger_type", "type": "string", "required": true, "enum": ["STEP_ON_TILE", "INTERACT_DOOR", "BOSS_DEFEAT_UNLOCK", "ONE_WAY_DROP"] },
+    { "name": "port_slug_code", "type": "string", "required": true },
+    { "name": "port_source_lvl_uuid_fk", "type": "string", "required": true, "foreign_key": { "references": "levels.lvl_uuid", "on_delete": "cascade" } },
+    { "name": "port_source_tile_coord_x_index", "type": "integer", "required": true },
+    { "name": "port_source_tile_coord_y_index", "type": "integer", "required": true },
+    { "name": "port_target_lvl_uuid_fk", "type": "string", "required": true, "foreign_key": { "references": "levels.lvl_uuid", "on_delete": "cascade" } },
+    { "name": "port_target_spawn_coord_x_index", "type": "integer", "required": true },
+    { "name": "port_target_spawn_coord_y_index", "type": "integer", "required": true },
+    { "name": "port_requires_item_uuid_fk", "type": "string", "required": false, "foreign_key": { "references": "items.item_uuid", "on_delete": "set_null" } },
+    { "name": "port_created_utc_timestamp", "type": "string", "required": true }
+  ],
+  "Values": [
+    [
+      "3cf77a77-c513-4b62-9b6c-4c161785d10a",
+      "WorldPortal",
+      "STEP_ON_TILE",
+      "shadow_cave_exit_to_overworld",
+      "fa8b5962-afc8-439c-966a-470241c6d3f0",
+      16,
+      30,
+      "fa8b5962-afc8-439c-966a-470241c6d3f2",
+      112,
+      114,
+      null,
+      "2026-11-23T23:55:00Z"
+    ],
+    [
+      "3cf77a77-c513-4b62-9b6c-4c161785d10b",
+      "WorldPortal",
+      "STEP_ON_TILE",
+      "overworld_entry_to_shadow_cave",
+      "fa8b5962-afc8-439c-966a-470241c6d3f2",
+      112,
+      112,
+      "fa8b5962-afc8-439c-966a-470241c6d3f0",
+      16,
+      28,
+      null,
+      "2026-11-23T23:55:00Z"
+    ]
+  ]
+}

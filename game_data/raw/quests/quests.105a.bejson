@@ -1,0 +1,143 @@
+{
+  "Format": "BEJSON",
+  "Format_Version": "105a",
+  "Format_Creator": "Elton Boehnen",
+  "Schema_Version": "2.0.0-105",
+  "Parent_Hierarchy": "../manifest/105a.mfdb.bejson",
+  "Write_Owner_Module": "lib_bejson_Gaming_world_state.ts",
+  "Primary_Key_Field": "qst_uuid",
+  "Type_Discriminator_Field": "qst_record_type",
+  "Domain_Type_Field": "qst_category_type",
+  "Records_Type": [
+    "QuestDefinition"
+  ],
+  "Fields": [
+    {
+      "name": "qst_uuid",
+      "type": "string",
+      "required": true,
+      "primary_key": true,
+      "field_uuid": "105a5002-0001-4000-8000-000000000001"
+    },
+    {
+      "name": "qst_record_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "QuestDefinition"
+      ],
+      "field_uuid": "105a5002-0001-4000-8000-000000000002"
+    },
+    {
+      "name": "qst_category_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "MAIN_PROPHECY",
+        "SIDE_QUEST",
+        "BOUNTY",
+        "DISCOVERY",
+        "DEBUG_TRIAL"
+      ],
+      "field_uuid": "105a5002-0001-4000-8000-000000000003"
+    },
+    {
+      "name": "qst_slug_code",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5002-0001-4000-8000-000000000004"
+    },
+    {
+      "name": "qst_display_title",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5002-0001-4000-8000-000000000005"
+    },
+    {
+      "name": "qst_summary_text",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5002-0001-4000-8000-000000000006"
+    },
+    {
+      "name": "qst_min_storyline_step",
+      "type": "integer",
+      "required": true,
+      "field_uuid": "105a5002-0001-4000-8000-000000000007"
+    },
+    {
+      "name": "qst_unlock_condition_json",
+      "type": "string",
+      "required": false,
+      "field_uuid": "105a5002-0001-4000-8000-000000000008"
+    },
+    {
+      "name": "qst_stages_json",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5002-0001-4000-8000-000000000009"
+    },
+    {
+      "name": "qst_reward_payload_json",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5002-0001-4000-8000-000000000010"
+    },
+    {
+      "name": "qst_is_tracked_default_flag",
+      "type": "boolean",
+      "required": true,
+      "field_uuid": "105a5002-0001-4000-8000-000000000011"
+    },
+    {
+      "name": "qst_created_utc_timestamp",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5002-0001-4000-8000-000000000012"
+    }
+  ],
+  "Values": [
+    [
+      "qst-0001-4000-8000-000000000099",
+      "QuestDefinition",
+      "DEBUG_TRIAL",
+      "dbg_sandbox_trials",
+      "Debug Engine Trials",
+      "Verify chest pickups, A* cutscene pathfinding, SNES PPU special FX, and branching choice quests inside Debug Chamber.",
+      0,
+      "{\"level\": \"debug_chamber\"}",
+      "[{\"stage_id\": \"loot_arsenal_chest\", \"order\": 1, \"title\": \"Loot NW Weapon Chest\", \"objective_text\": \"Open the Boomerang or Crossbow Chest in NW Quadrant\", \"complete_condition\": {\"any\": [{\"flag\": \"dbg_chest_boomerang_opened\", \"eq\": true}, {\"flag\": \"dbg_chest_crossbow_opened\", \"eq\": true}]}}, {\"stage_id\": \"run_astar_choreo\", \"order\": 2, \"title\": \"Run NE A* Cutscene\", \"objective_text\": \"Activate the NE A* Pathfinding Pad to test multi-actor routing\", \"complete_condition\": {\"flag\": \"dbg_pathfind_tested\", \"eq\": true}}, {\"stage_id\": \"run_ppu_fx_lab\", \"order\": 3, \"title\": \"Test SW PPU FX Lab\", \"objective_text\": \"Run Mosaic / Iris / Color Math FX at the SW Terminal\", \"complete_condition\": {\"flag\": \"dbg_ppu_fx_tested\", \"eq\": true}}, {\"stage_id\": \"complete_se_oracle\", \"order\": 4, \"title\": \"Clear SE Choice Shrine\", \"objective_text\": \"Complete the trial at the SE Branching Choice Oracle\", \"complete_condition\": {\"flag\": \"dbg_oracle_trial_done\", \"eq\": true}}]",
+      "{\"rupees\": 100, \"advance_storyline\": 10}",
+      true,
+      "2026-12-04T18:20:00Z"
+    ],
+    [
+      "qst-0001-4000-8000-000000000001",
+      "QuestDefinition",
+      "MAIN_PROPHECY",
+      "dark_prophecy_castle",
+      "The Sealed Citadel",
+      "Emerge from Shadow Cave, march to the South-West Castle (Sector 0x38), and uncover the Blood Crest sealing its grand gatehouse.",
+      0,
+      "{\"flag\": \"intro_cave_awakening_done\", \"eq\": true}",
+      "[{\"stage_id\": \"reach_castle_bridge\", \"order\": 1, \"title\": \"Approach the South-West Castle\", \"objective_text\": \"Travel to Overworld Sector 0x38 and cross the Royal Stone Bridge.\", \"complete_condition\": {\"flag\": \"castle_bridge_intro_done\", \"eq\": true}, \"on_complete_effects\": [{\"op\": \"ADVANCE_STORYLINE\", \"min_step\": 20}]}, {\"stage_id\": \"inspect_castle_gate\", \"order\": 2, \"title\": \"Examine the Grand Castle Door\", \"objective_text\": \"Step up to the Castle Gatehouse doorway and press A / E to inspect the seal.\", \"complete_condition\": {\"flag\": \"castle_door_inspected\", \"eq\": true}, \"on_complete_effects\": [{\"op\": \"ADVANCE_STORYLINE\", \"min_step\": 30}]}, {\"stage_id\": \"awaken_blood_crest\", \"order\": 3, \"title\": \"Resonate with the Blood Crest\", \"objective_text\": \"Channel Shadow Link's dark aura into the Blood Crest to weaken the gate seal.\", \"complete_condition\": {\"flag\": \"blood_crest_resonated\", \"eq\": true}, \"on_complete_effects\": [{\"op\": \"ADVANCE_STORYLINE\", \"min_step\": 40}]}]",
+      "{\"rupees\": 100, \"set_flags\": {\"citadel_seal_weakened\": true}}",
+      true,
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "qst-0001-4000-8000-000000000002",
+      "QuestDefinition",
+      "DISCOVERY",
+      "shadow_cave_lore",
+      "Echoes of the Home Base",
+      "Read the ancient inscription stone in the north chamber of Shadow Cave.",
+      0,
+      "{\"storyline\": {\"gte\": 0}}",
+      "[{\"stage_id\": \"read_altar\", \"order\": 1, \"title\": \"Inspect the Cave Altar\", \"objective_text\": \"Approach the Shadow Cave altar pedestal and press A / E.\", \"complete_condition\": {\"room_bit\": {\"scope\": \"supertile_0x00\", \"bit\": 0, \"eq\": true}}, \"on_complete_effects\": []}]",
+      "{\"rupees\": 25}",
+      false,
+      "2026-12-04T18:10:00Z"
+    ]
+  ]
+}

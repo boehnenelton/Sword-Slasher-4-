@@ -1,0 +1,287 @@
+{
+  "Format": "BEJSON",
+  "Format_Version": "105a",
+  "Format_Creator": "Elton Boehnen",
+  "Schema_Version": "2.0.0-105",
+  "Parent_Hierarchy": "../manifest/105a.mfdb.bejson",
+  "Write_Owner_Module": "lib_bejson_Gaming_world_state.ts",
+  "Primary_Key_Field": "ws_uuid",
+  "Type_Discriminator_Field": "ws_record_type",
+  "Domain_Type_Field": "ws_scope_type",
+  "Records_Type": [
+    "WorldStateVar"
+  ],
+  "Fields": [
+    {
+      "name": "ws_uuid",
+      "type": "string",
+      "required": true,
+      "primary_key": true,
+      "field_uuid": "105a5001-0001-4000-8000-000000000001"
+    },
+    {
+      "name": "ws_record_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "WorldStateVar"
+      ],
+      "field_uuid": "105a5001-0001-4000-8000-000000000002"
+    },
+    {
+      "name": "ws_scope_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "STORYLINE_COUNTER",
+        "GLOBAL_FLAG",
+        "SECTOR_MASK",
+        "ROOM_MASK",
+        "RUNTIME_VAR"
+      ],
+      "field_uuid": "105a5001-0001-4000-8000-000000000003"
+    },
+    {
+      "name": "ws_key_slug",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5001-0001-4000-8000-000000000004"
+    },
+    {
+      "name": "ws_value_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "BOOLEAN",
+        "INTEGER",
+        "STRING",
+        "BITMASK_16"
+      ],
+      "field_uuid": "105a5001-0001-4000-8000-000000000005"
+    },
+    {
+      "name": "ws_bit_index",
+      "type": "integer",
+      "required": false,
+      "field_uuid": "105a5001-0001-4000-8000-000000000006"
+    },
+    {
+      "name": "ws_default_value_json",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5001-0001-4000-8000-000000000007"
+    },
+    {
+      "name": "ws_persist_flag",
+      "type": "boolean",
+      "required": true,
+      "field_uuid": "105a5001-0001-4000-8000-000000000008"
+    },
+    {
+      "name": "ws_description_text",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5001-0001-4000-8000-000000000009"
+    },
+    {
+      "name": "ws_created_utc_timestamp",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5001-0001-4000-8000-000000000010"
+    }
+  ],
+  "Values": [
+    [
+      "ws-0001-4000-8000-000000000001",
+      "WorldStateVar",
+      "STORYLINE_COUNTER",
+      "storyline_step",
+      "INTEGER",
+      null,
+      "0",
+      true,
+      "Monotonic main-story progression counter (0=Awakening, 10=Cave Awakened, 20=Castle Bridge Arrival, 30=Gate Inspected, 40=Citadel Seal Unlocked)",
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "ws-0001-4000-8000-000000000002",
+      "WorldStateVar",
+      "GLOBAL_FLAG",
+      "intro_cave_awakening_done",
+      "BOOLEAN",
+      0,
+      "false",
+      true,
+      "True after Shadow Cave opening awakening cutscene completes",
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "ws-0001-4000-8000-000000000003",
+      "WorldStateVar",
+      "GLOBAL_FLAG",
+      "castle_bridge_intro_done",
+      "BOOLEAN",
+      1,
+      "false",
+      true,
+      "True after Royal Herald A* bridge arrival cutscene in Sector 0x38 completes",
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "ws-0001-4000-8000-000000000004",
+      "WorldStateVar",
+      "GLOBAL_FLAG",
+      "castle_door_inspected",
+      "BOOLEAN",
+      2,
+      "false",
+      true,
+      "True after inspecting the sealed Grand Castle Door in Sector 0x38",
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "ws-0001-4000-8000-000000000005",
+      "WorldStateVar",
+      "GLOBAL_FLAG",
+      "herald_challenge_accepted",
+      "BOOLEAN",
+      3,
+      "false",
+      true,
+      "True if player chose the defiant response during the Castle Herald dialogue",
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "ws-0001-4000-8000-000000000006",
+      "WorldStateVar",
+      "GLOBAL_FLAG",
+      "blood_crest_resonated",
+      "BOOLEAN",
+      4,
+      "false",
+      true,
+      "True when Shadow Link resonates with the Blood Crest on the Castle Gatehouse",
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "ws-0001-4000-8000-000000000007",
+      "WorldStateVar",
+      "SECTOR_MASK",
+      "sector_0x38",
+      "BITMASK_16",
+      null,
+      "0",
+      true,
+      "16-bit local persistence mask for Overworld Sector 0x38 (bit0=door_examined, bit1=crest_activated, bit2=brazier_lit)",
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "ws-0001-4000-8000-000000000008",
+      "WorldStateVar",
+      "ROOM_MASK",
+      "supertile_0x00",
+      "BITMASK_16",
+      null,
+      "0",
+      true,
+      "16-bit local persistence mask for Shadow Cave Supertile 0x00 (bit0=altar_read)",
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "ws-0001-4000-8000-000000000009",
+      "WorldStateVar",
+      "RUNTIME_VAR",
+      "player_name",
+      "STRING",
+      null,
+      "\"Shadow Link\"",
+      true,
+      "Active hero display name for dynamic dialog token interpolation",
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "ws-0001-4000-8000-000000000010",
+      "WorldStateVar",
+      "GLOBAL_FLAG",
+      "dbg_intro_seen",
+      "BOOLEAN",
+      5,
+      "false",
+      true,
+      "True after Debug Chamber welcome banner has run once",
+      "2026-12-04T18:20:00Z"
+    ],
+    [
+      "ws-0001-4000-8000-000000000011",
+      "WorldStateVar",
+      "GLOBAL_FLAG",
+      "dbg_chest_boomerang_opened",
+      "BOOLEAN",
+      6,
+      "false",
+      true,
+      "True after looting Shadow Boomerang from the NW Debug Chest",
+      "2026-12-04T18:20:00Z"
+    ],
+    [
+      "ws-0001-4000-8000-000000000012",
+      "WorldStateVar",
+      "GLOBAL_FLAG",
+      "dbg_chest_crossbow_opened",
+      "BOOLEAN",
+      7,
+      "false",
+      true,
+      "True after looting Shadow Crossbow from the NW Debug Chest",
+      "2026-12-04T18:20:00Z"
+    ],
+    [
+      "ws-0001-4000-8000-000000000013",
+      "WorldStateVar",
+      "GLOBAL_FLAG",
+      "dbg_pathfind_tested",
+      "BOOLEAN",
+      8,
+      "false",
+      true,
+      "True after running the NE A* Pathfinding Cutscene test",
+      "2026-12-04T18:20:00Z"
+    ],
+    [
+      "ws-0001-4000-8000-000000000014",
+      "WorldStateVar",
+      "GLOBAL_FLAG",
+      "dbg_ppu_fx_tested",
+      "BOOLEAN",
+      9,
+      "false",
+      true,
+      "True after running any SW SNES PPU Special Effects test",
+      "2026-12-04T18:20:00Z"
+    ],
+    [
+      "ws-0001-4000-8000-000000000015",
+      "WorldStateVar",
+      "GLOBAL_FLAG",
+      "dbg_oracle_trial_done",
+      "BOOLEAN",
+      10,
+      "false",
+      true,
+      "True after completing the SE Branching Choice Oracle trial",
+      "2026-12-04T18:20:00Z"
+    ],
+    [
+      "ws-0001-4000-8000-000000000016",
+      "WorldStateVar",
+      "ROOM_MASK",
+      "debug_chamber",
+      "BITMASK_16",
+      null,
+      "0",
+      true,
+      "16-bit local chest & switch persistence mask for Debug Chamber",
+      "2026-12-04T18:20:00Z"
+    ]
+  ]
+}

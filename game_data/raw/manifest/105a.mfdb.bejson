@@ -1,0 +1,368 @@
+{
+  "Format": "BEJSON",
+  "Format_Version": "105a",
+  "Format_Creator": "Elton Boehnen",
+  "Schema_Version": "2.0.0-105",
+  "Database_Title": "Sword Slasher RPG MFDB 105 Database",
+  "Database_Version": "2.0.0",
+  "Package_Version": "101",
+  "Project_GUID": "7487b35b-cf83-402f-93e7-f796f61cac6d",
+  "Versioned_UUID": "7c3a1afc-fa29-4a3c-9588-083f8e4b9789",
+  "Write_Owner_Module": "lib_bejson_Gaming_mfdb_manager.js",
+  "Primary_Key_Field": "mfdb_uuid",
+  "Type_Discriminator_Field": "mfdb_record_type",
+  "Domain_Type_Field": "mfdb_entity_category_type",
+  "Records_Type": [
+    "MfdbManifest"
+  ],
+  "Fields": [
+    {
+      "name": "mfdb_uuid",
+      "type": "string",
+      "required": true,
+      "primary_key": true
+    },
+    {
+      "name": "mfdb_record_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "MfdbManifest"
+      ]
+    },
+    {
+      "name": "mfdb_entity_category_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "SCHEMA",
+        "WORLD",
+        "ACTOR",
+        "ITEM",
+        "EVENT",
+        "ASSET",
+        "CHUNK",
+        "RUNTIME",
+        "CONFIG"
+      ]
+    },
+    {
+      "name": "mfdb_entity_slug_code",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "mfdb_folder_directory_path",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "mfdb_relative_file_path",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "mfdb_execution_load_order_count",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "mfdb_format_version_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "105",
+        "105a",
+        "105db"
+      ]
+    },
+    {
+      "name": "mfdb_is_required_boot_flag",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "name": "mfdb_created_utc_timestamp",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "Values": [
+    [
+      "8711ea5c-c3a4-4e66-b630-8345f8b2d332",
+      "MfdbManifest",
+      "SCHEMA",
+      "schema_registry",
+      "data/schemas/",
+      "../schemas/schema_registry.105a.bejson",
+      1,
+      "105a",
+      true,
+      "2026-10-25T21:04:00Z"
+    ],
+    [
+      "8a8afe8c-ba10-490d-a042-e000e1159951",
+      "MfdbManifest",
+      "WORLD",
+      "biomes",
+      "data/biomes/",
+      "../biomes/biomes.105.bejson",
+      10,
+      "105",
+      true,
+      "2026-10-25T21:04:00Z"
+    ],
+    [
+      "c94e120a-3b11-48f2-9c12-15b20d9f4110",
+      "MfdbManifest",
+      "WORLD",
+      "object_rules",
+      "data/object_rules/",
+      "../object_rules/object_rules.105.bejson",
+      15,
+      "105",
+      true,
+      "2026-10-25T21:04:00Z"
+    ],
+    [
+      "d3dd6ec1-54ee-48a5-aa1a-0d7ccdd27067",
+      "MfdbManifest",
+      "WORLD",
+      "levels",
+      "data/levels/",
+      "../levels/levels.105.bejson",
+      20,
+      "105",
+      true,
+      "2026-10-25T21:04:00Z"
+    ],
+    [
+      "d5c2cc9b-5f5f-47d5-85a3-bb0462051230",
+      "MfdbManifest",
+      "ACTOR",
+      "actor_stats",
+      "data/actor_stats/",
+      "../actor_stats/actor_stats.105.bejson",
+      30,
+      "105",
+      true,
+      "2026-10-25T21:04:00Z"
+    ],
+    [
+      "e3a57343-6c59-4996-8265-d81dc2b0ea10",
+      "MfdbManifest",
+      "ASSET",
+      "sprites_manifest",
+      "data/sprites/",
+      "../sprites/sprites_manifest.105a.bejson",
+      35,
+      "105a",
+      false,
+      "2026-10-25T21:04:00Z"
+    ],
+    [
+      "fd7762e9-4b52-488f-95e7-df077315b444",
+      "MfdbManifest",
+      "ASSET",
+      "tiles_manifest",
+      "data/tiles/",
+      "../tiles/tiles_manifest.105a.bejson",
+      36,
+      "105a",
+      false,
+      "2026-10-25T21:04:00Z"
+    ],
+    [
+      "a19f44d2-81c3-4e01-b712-5549e81c0921",
+      "MfdbManifest",
+      "ASSET",
+      "audio_manifest",
+      "data/audio/",
+      "../audio/audio_manifest.105a.bejson",
+      37,
+      "105a",
+      false,
+      "2026-10-25T21:04:00Z"
+    ],
+    [
+      "6afd57c2-f0ab-4e8b-84a8-8454bcdbb900",
+      "MfdbManifest",
+      "ITEM",
+      "items",
+      "data/items/",
+      "../items/items.105.bejson",
+      40,
+      "105",
+      true,
+      "2026-10-25T21:04:00Z"
+    ],
+    [
+      "6afd57c2-f0ab-4e8b-84a8-8454bcdbb901",
+      "MfdbManifest",
+      "ITEM",
+      "weapons_combat_registry",
+      "data/items/",
+      "../items/weapons_combat_registry.105a.bejson",
+      41,
+      "105a",
+      true,
+      "2026-12-08T08:10:00Z"
+    ],
+    [
+      "6690d77a-79f7-4282-a0a8-608820d4ac2e",
+      "MfdbManifest",
+      "ACTOR",
+      "actors",
+      "data/actors/",
+      "../actors/actors.105.bejson",
+      50,
+      "105",
+      true,
+      "2026-10-25T21:04:00Z"
+    ],
+    [
+      "8568c5c4-ca21-4704-952b-7af6219a9cea",
+      "MfdbManifest",
+      "WORLD",
+      "portals",
+      "data/portals/",
+      "../portals/portals.105.bejson",
+      60,
+      "105",
+      true,
+      "2026-10-25T21:04:00Z"
+    ],
+    [
+      "bcea9610-1e3a-4ff2-909a-b3f8e65d7c5f",
+      "MfdbManifest",
+      "EVENT",
+      "events",
+      "data/events/",
+      "../events/events.105.bejson",
+      70,
+      "105",
+      true,
+      "2026-10-25T21:04:00Z"
+    ],
+    [
+      "f13f2303-e8d7-41f2-8f63-d20ef390f04d",
+      "MfdbManifest",
+      "WORLD",
+      "objects",
+      "data/objects/",
+      "../objects/objects.105.bejson",
+      80,
+      "105",
+      false,
+      "2026-10-25T21:04:00Z"
+    ],
+    [
+      "fc6df8b6-5b73-4e7f-80f8-35d5c992f9cf",
+      "MfdbManifest",
+      "CHUNK",
+      "chunks",
+      "data/chunks/",
+      "../chunks/cave_chunk_0_0.105.bejson",
+      90,
+      "105",
+      true,
+      "2026-10-25T21:04:00Z"
+    ],
+    [
+      "e1050001-0001-4e00-8000-000000000001",
+      "MfdbManifest",
+      "CHUNK",
+      "overworld_chunk_0_0",
+      "data/chunks/",
+      "../chunks/overworld_chunk_0_0.105.bejson",
+      81,
+      "105",
+      true,
+      "2026-11-30T18:00:00Z"
+    ],
+    [
+      "e1050001-0001-4e00-8000-000000000002",
+      "MfdbManifest",
+      "CHUNK",
+      "debug_chunk_0_0",
+      "data/chunks/",
+      "../chunks/debug_chunk_0_0.105.bejson",
+      82,
+      "105",
+      true,
+      "2026-11-30T18:00:00Z"
+    ],
+    [
+      "e1050002-0001-4e00-8000-000000000001",
+      "MfdbManifest",
+      "RUNTIME",
+      "world_state",
+      "data/world_state/",
+      "../world_state/world_state.105a.bejson",
+      71,
+      "105a",
+      true,
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "e1050002-0001-4e00-8000-000000000002",
+      "MfdbManifest",
+      "EVENT",
+      "quests",
+      "data/quests/",
+      "../quests/quests.105a.bejson",
+      72,
+      "105a",
+      true,
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "e1050002-0001-4e00-8000-000000000003",
+      "MfdbManifest",
+      "EVENT",
+      "dialogs",
+      "data/dialogs/",
+      "../dialogs/dialogs.105a.bejson",
+      73,
+      "105a",
+      true,
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "e1050002-0001-4e00-8000-000000000004",
+      "MfdbManifest",
+      "EVENT",
+      "cutscenes",
+      "data/cutscenes/",
+      "../cutscenes/cutscenes.105a.bejson",
+      74,
+      "105a",
+      true,
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "e1050002-0001-4e00-8000-000000000005",
+      "MfdbManifest",
+      "EVENT",
+      "triggers",
+      "data/triggers/",
+      "../triggers/triggers.105a.bejson",
+      75,
+      "105a",
+      true,
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "e1050002-0001-4e00-8000-000000000006",
+      "MfdbManifest",
+      "CHUNK",
+      "overworld_sw_sectors",
+      "data/chunks/",
+      "../chunks/overworld_sw_sectors.105a.bejson",
+      83,
+      "105a",
+      true,
+      "2026-12-08T08:00:00Z"
+    ]
+  ]
+}

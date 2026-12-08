@@ -1,0 +1,8 @@
+{
+  "name": "(3) Sword Slasher RPG: Shadow Link\u0027s Awakening",
+  "description": "Zelda: A Link to the Past style top-down dark RPG driven by BEJSON 105 Simulation Engine where you play as Shadow Link obeying Ganon\u0027s command to kidnap Princess Zelda.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

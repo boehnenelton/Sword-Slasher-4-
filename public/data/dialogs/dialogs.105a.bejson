@@ -1,0 +1,160 @@
+{
+  "Format": "BEJSON",
+  "Format_Version": "105a",
+  "Format_Creator": "Elton Boehnen",
+  "Schema_Version": "2.0.0-105",
+  "Parent_Hierarchy": "../manifest/105a.mfdb.bejson",
+  "Write_Owner_Module": "lib_bejson_Gaming_dialog_engine.ts",
+  "Primary_Key_Field": "dlg_uuid",
+  "Type_Discriminator_Field": "dlg_record_type",
+  "Domain_Type_Field": "dlg_presentation_type",
+  "Records_Type": [
+    "DialogGraph"
+  ],
+  "Fields": [
+    {
+      "name": "dlg_uuid",
+      "type": "string",
+      "required": true,
+      "primary_key": true,
+      "field_uuid": "105a5003-0001-4000-8000-000000000001"
+    },
+    {
+      "name": "dlg_record_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "DialogGraph"
+      ],
+      "field_uuid": "105a5003-0001-4000-8000-000000000002"
+    },
+    {
+      "name": "dlg_presentation_type",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "STANDARD_BOX",
+        "CINEMATIC_BANNER",
+        "INSCRIPTION_TABLET",
+        "CHOICE_PROMPT"
+      ],
+      "field_uuid": "105a5003-0001-4000-8000-000000000003"
+    },
+    {
+      "name": "dlg_slug_code",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5003-0001-4000-8000-000000000004"
+    },
+    {
+      "name": "dlg_entry_node_id",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5003-0001-4000-8000-000000000005"
+    },
+    {
+      "name": "dlg_nodes_json",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5003-0001-4000-8000-000000000006"
+    },
+    {
+      "name": "dlg_created_utc_timestamp",
+      "type": "string",
+      "required": true,
+      "field_uuid": "105a5003-0001-4000-8000-000000000007"
+    }
+  ],
+  "Values": [
+    [
+      "dlg-0001-4000-8000-000000000001",
+      "DialogGraph",
+      "STANDARD_BOX",
+      "dlg_cave_awakening",
+      "awaken_01",
+      "[{\"id\": \"awaken_01\", \"speaker\": \"Ganon's Echo\", \"speaker_badge_hex\": \"#DE2626\", \"text\": \"Rise, {player_name}. The South-West Citadel in Sector 0x38 stands fortified behind iron walls and a deep moat.\", \"speed_ms\": 22, \"next_node\": \"awaken_02\"}, {\"id\": \"awaken_02\", \"speaker\": \"Ganon's Echo\", \"speaker_badge_hex\": \"#DE2626\", \"text\": \"Cross the Royal Stone Bridge and inspect the Grand Castle Door. How will you answer the prophecy?\", \"speed_ms\": 22, \"choices\": [{\"label\": \"March on the Citadel at once\", \"next_node\": \"awaken_03_bold\", \"effects\": [{\"op\": \"SET_FLAG\", \"flag\": \"herald_challenge_accepted\", \"value\": true}]}, {\"label\": \"Scout the Overworld first\", \"next_node\": \"awaken_03_scout\", \"effects\": []}]}, {\"id\": \"awaken_03_bold\", \"speaker\": \"Ganon's Echo\", \"speaker_badge_hex\": \"#DE2626\", \"text\": \"Good. Step south out of Shadow Cave\\u2014or use CASTLE 0x38 in Settings to warp directly to the castle bridge.\", \"speed_ms\": 20, \"next_node\": null}, {\"id\": \"awaken_03_scout\", \"speaker\": \"Ganon's Echo\", \"speaker_badge_hex\": \"#DE2626\", \"text\": \"Wise caution. Step south into the 8x8 Overworld Grid whenever you are ready to claim the Citadel.\", \"speed_ms\": 20, \"next_node\": null}]",
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "dlg-0001-4000-8000-000000000002",
+      "DialogGraph",
+      "INSCRIPTION_TABLET",
+      "dlg_cave_altar",
+      "altar_check",
+      "[{\"id\": \"altar_check\", \"speaker\": \"Shadow Cave Altar\", \"speaker_badge_hex\": \"#f59e0b\", \"condition\": {\"storyline\": {\"gte\": 30}}, \"text\": \"The altar glows crimson\\u2014your resonance at the Citadel Gate (Storyline {storyline}) echoes through the cavern stone.\", \"on_enter_effects\": [{\"op\": \"SET_ROOM_BIT\", \"scope\": \"supertile_0x00\", \"bit\": 0}], \"next_node\": null}, {\"id\": \"altar_default\", \"speaker\": \"Shadow Cave Altar\", \"speaker_badge_hex\": \"#f59e0b\", \"text\": \"SHADOW CAVE \\u00b7 HOME BASE (0x00). Step through the southern arch to enter the 8x8 Overworld Grid, then seek the South-West Castle (Sector 0x38).\", \"on_enter_effects\": [{\"op\": \"SET_ROOM_BIT\", \"scope\": \"supertile_0x00\", \"bit\": 0}], \"next_node\": null}]",
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "dlg-0001-4000-8000-000000000003",
+      "DialogGraph",
+      "CHOICE_PROMPT",
+      "dlg_castle_herald",
+      "herald_01",
+      "[{\"id\": \"herald_01\", \"speaker\": \"Citadel Herald\", \"speaker_badge_hex\": \"#2563eb\", \"text\": \"Halt, wanderer! None may breach the South-West Citadel. Its masonry walls and moat have repelled every siege for a century.\", \"speed_ms\": 22, \"next_node\": \"herald_02\"}, {\"id\": \"herald_02\", \"speaker\": \"Citadel Herald\", \"speaker_badge_hex\": \"#2563eb\", \"text\": \"The Grand Castle Door ahead is sealed by the Blood Crest. State your purpose on royal ground!\", \"speed_ms\": 22, \"choices\": [{\"label\": \"I am Shadow Link. Open the gate.\", \"next_node\": \"herald_defiant\", \"effects\": [{\"op\": \"SET_FLAG\", \"flag\": \"herald_challenge_accepted\", \"value\": true}]}, {\"label\": \"Tell me about the Blood Crest.\", \"next_node\": \"herald_lore\", \"effects\": []}]}, {\"id\": \"herald_defiant\", \"speaker\": \"Citadel Herald\", \"speaker_badge_hex\": \"#2563eb\", \"text\": \"Treason! Even your dark blade cannot cleave solid granite. Inspect the gate yourself if you doubt the Crown's ward!\", \"speed_ms\": 20, \"next_node\": null}, {\"id\": \"herald_lore\", \"speaker\": \"Citadel Herald\", \"speaker_badge_hex\": \"#2563eb\", \"text\": \"The Blood Crest rests above the oak portcullis ahead. Step into the gatehouse arch and press A / E to study its inscription.\", \"speed_ms\": 20, \"next_node\": null}]",
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "dlg-0001-4000-8000-000000000004",
+      "DialogGraph",
+      "CHOICE_PROMPT",
+      "dlg_castle_door",
+      "door_sealed_check",
+      "[{\"id\": \"door_sealed_check\", \"speaker\": \"Grand Castle Door\", \"speaker_badge_hex\": \"#DE2626\", \"condition\": {\"flag\": \"blood_crest_resonated\", \"eq\": true}, \"text\": \"The iron-bound oak doors tremble with dark crimson light. The Blood Crest seal has been awakened\\u2014the inner keep awaits in the next chapter.\", \"next_node\": null}, {\"id\": \"door_inspect_01\", \"speaker\": \"Grand Castle Door\", \"speaker_badge_hex\": \"#DE2626\", \"text\": \"Heavy iron-studded oak doors bar entry into the Citadel Keep. Above the lintel, a crimson Blood Crest hums softly.\", \"on_enter_effects\": [{\"op\": \"SET_FLAG\", \"flag\": \"castle_door_inspected\", \"value\": true}, {\"op\": \"SET_ROOM_BIT\", \"scope\": \"sector_0x38\", \"bit\": 0}], \"choices\": [{\"label\": \"Channel Dark Aura into the Blood Crest\", \"next_node\": \"door_resonate\", \"effects\": [{\"op\": \"SET_FLAG\", \"flag\": \"blood_crest_resonated\", \"value\": true}, {\"op\": \"SET_ROOM_BIT\", \"scope\": \"sector_0x38\", \"bit\": 1}, {\"op\": \"ADVANCE_STORYLINE\", \"min_step\": 40}]}, {\"label\": \"Step back from the gatehouse\", \"next_node\": null}]}, {\"id\": \"door_resonate\", \"speaker\": \"Grand Castle Door\", \"speaker_badge_hex\": \"#DE2626\", \"text\": \"A crimson shockwave ripples across the battlements! The Blood Crest locks onto Shadow Link's aura\\u2014quest 'The Sealed Citadel' COMPLETE!\", \"speed_ms\": 20, \"next_node\": null}]",
+      "2026-12-04T18:10:00Z"
+    ],
+    [
+      "dlg-0001-4000-8000-000000000011",
+      "DialogGraph",
+      "CHOICE_PROMPT",
+      "dlg_debug_ppu_menu",
+      "ppu_menu",
+      "[{\"id\": \"ppu_menu\", \"speaker\": \"SNES PPU LAB\", \"speaker_badge_hex\": \"#7c3aed\", \"text\": \"Select a SNES PPU Special Effects & Timing cutscene ([Y]/[X]/[B] to pick, [A] to launch):\", \"speed_ms\": 14, \"choices\": [{\"label\": \"Full PPU Reel (Mosaic + Iris + Fog + Wave)\", \"next_node\": null, \"effects\": [{\"op\": \"RUN_CUTSCENE\", \"cutscene_slug\": \"cs_debug_ppu_showcase\"}]}, {\"label\": \"MOSAIC $2106 + HDMA Iris Timing Cut\", \"next_node\": null, \"effects\": [{\"op\": \"RUN_CUTSCENE\", \"cutscene_slug\": \"cs_debug_mosaic_iris\"}]}, {\"label\": \"CGADSUB Crimson Storm + HDMA Wave\", \"next_node\": null, \"effects\": [{\"op\": \"RUN_CUTSCENE\", \"cutscene_slug\": \"cs_debug_color_math\"}]}, {\"label\": \"Exit VFX Terminal\", \"next_node\": null}]}]",
+      "2026-12-04T18:20:00Z"
+    ],
+    [
+      "dlg-0001-4000-8000-000000000012",
+      "DialogGraph",
+      "CHOICE_PROMPT",
+      "dlg_debug_quest_oracle",
+      "oracle_ready",
+      "[{\"id\": \"oracle_ready\", \"speaker\": \"QUEST ORACLE\", \"speaker_badge_hex\": \"#16a34a\", \"condition\": {\"all\": [{\"any\": [{\"flag\": \"dbg_chest_boomerang_opened\", \"eq\": true}, {\"flag\": \"dbg_chest_crossbow_opened\", \"eq\": true}]}, {\"flag\": \"dbg_pathfind_tested\", \"eq\": true}, {\"flag\": \"dbg_ppu_fx_tested\", \"eq\": true}]}, \"text\": \"All 3 Debug Labs verified, {player_name}! Storyline={storyline}, Rupees={rupees}. Choose your action:\", \"speed_ms\": 16, \"choices\": [{\"label\": \"Complete Debug Quest (+100 Rupees)\", \"next_node\": \"oracle_complete\", \"effects\": [{\"op\": \"SET_FLAG\", \"flag\": \"dbg_oracle_trial_done\", \"value\": true}, {\"op\": \"COMPLETE_QUEST\", \"quest_slug\": \"dbg_sandbox_trials\"}]}, {\"label\": \"Play Victory PPU Fanfare\", \"next_node\": null, \"effects\": [{\"op\": \"SET_FLAG\", \"flag\": \"dbg_oracle_trial_done\", \"value\": true}, {\"op\": \"RUN_CUTSCENE\", \"cutscene_slug\": \"cs_debug_ppu_showcase\"}]}, {\"label\": \"Reset All Debug Trials & Re-Lock Chests\", \"next_node\": \"oracle_reset\", \"effects\": [{\"op\": \"RESET_DEBUG_TRIALS\"}]}]}, {\"id\": \"oracle_progress\", \"speaker\": \"QUEST ORACLE\", \"speaker_badge_hex\": \"#DE2626\", \"text\": \"Debug Trials active: loot a NW weapon chest, run NE A* cutscene, and test SW PPU FX. Or pick a test:\", \"speed_ms\": 16, \"choices\": [{\"label\": \"Force-Complete Trial Stage Now\", \"next_node\": \"oracle_complete\", \"effects\": [{\"op\": \"SET_FLAG\", \"flag\": \"dbg_oracle_trial_done\", \"value\": true}, {\"op\": \"COMPLETE_QUEST\", \"quest_slug\": \"dbg_sandbox_trials\"}]}, {\"label\": \"Launch Quick Mosaic + Iris Cut\", \"next_node\": null, \"effects\": [{\"op\": \"RUN_CUTSCENE\", \"cutscene_slug\": \"cs_debug_mosaic_iris\"}]}, {\"label\": \"Reset Debug Trials & Re-Lock Chests\", \"next_node\": \"oracle_reset\", \"effects\": [{\"op\": \"RESET_DEBUG_TRIALS\"}]}]}, {\"id\": \"oracle_complete\", \"speaker\": \"QUEST ORACLE\", \"speaker_badge_hex\": \"#16a34a\", \"text\": \"Debug Engine Trials COMPLETE! Storyline advanced to {storyline}. All BEJSON systems verified.\", \"speed_ms\": 16, \"next_node\": null}, {\"id\": \"oracle_reset\", \"speaker\": \"QUEST ORACLE\", \"speaker_badge_hex\": \"#f59e0b\", \"text\": \"Debug flags cleared and weapon chests re-locked. Walk to NW Arena to re-test chest pickups!\", \"speed_ms\": 16, \"next_node\": null}]",
+      "2026-12-04T18:20:00Z"
+    ],
+    [
+      "dlg-0001-4000-8000-000000000010",
+      "DialogGraph",
+      "STANDARD_BOX",
+      "dlg_debug_choreo_report",
+      "report_1",
+      "[{\"id\": \"report_1\", \"speaker\": \"A* DIRECTOR\", \"speaker_badge_hex\": \"#DE2626\", \"text\": \"Both cutscene actors routed around the solid NE stone pillars in parallel via BEJSON A*!\", \"speed_ms\": 18, \"next_node\": \"report_2\"}, {\"id\": \"report_2\", \"speaker\": \"A* DIRECTOR\", \"speaker_badge_hex\": \"#16a34a\", \"text\": \"Trial logged PASS. Returning actors to spawn posts and releasing camera lock.\", \"speed_ms\": 18, \"on_enter_effects\": [{\"op\": \"SET_FLAG\", \"flag\": \"dbg_pathfind_tested\", \"value\": true}], \"next_node\": null}]",
+      "2026-12-04T18:22:00Z"
+    ],
+    [
+      "dlg-0001-4000-8000-000000000021",
+      "DialogGraph",
+      "CINEMATIC_BANNER",
+      "dlg_awakening_01_dark",
+      "dark_01",
+      "[{\"id\": \"dark_01\", \"speaker\": \"GANON'S VOICE\", \"speaker_badge_hex\": \"#DE2626\", \"text\": \"...Link... Shadow Link... Hear my voice across the abyss.\", \"speed_ms\": 28, \"next_node\": \"dark_02\"}, {\"id\": \"dark_02\", \"speaker\": \"GANON'S VOICE\", \"speaker_badge_hex\": \"#DE2626\", \"text\": \"Open your eyes, my dark blade.\", \"speed_ms\": 24, \"next_node\": null}]",
+      "2026-12-04T19:00:00Z"
+    ],
+    [
+      "dlg-0001-4000-8000-000000000022",
+      "DialogGraph",
+      "STANDARD_BOX",
+      "dlg_awakening_02_bed",
+      "bed_01",
+      "[{\"id\": \"bed_01\", \"speaker\": \"GANON'S VOICE\", \"speaker_badge_hex\": \"#DE2626\", \"text\": \"A warm cottage? A hero waking softly in his bed...?\", \"speed_ms\": 24, \"next_node\": \"bed_02\"}, {\"id\": \"bed_02\", \"speaker\": \"GANON'S VOICE\", \"speaker_badge_hex\": \"#DE2626\", \"text\": \"SHATTER THAT LIE, SHADOW LINK! That memory was never yours!\", \"speed_ms\": 18, \"next_node\": null}]",
+      "2026-12-04T19:00:00Z"
+    ],
+    [
+      "dlg-0001-4000-8000-000000000023",
+      "DialogGraph",
+      "STANDARD_BOX",
+      "dlg_awakening_03_pentagram",
+      "pent_01",
+      "[{\"id\": \"pent_01\", \"speaker\": \"GANON'S ECHO\", \"speaker_badge_hex\": \"#DE2626\", \"text\": \"Look upon the truth. No bed. No light. Only obsidian stone and the crimson summoning circle that birthed you.\", \"speed_ms\": 22, \"next_node\": \"pent_02\"}, {\"id\": \"pent_02\", \"speaker\": \"GANON'S ECHO\", \"speaker_badge_hex\": \"#DE2626\", \"text\": \"Rise from the pentagram, Shadow Link. Step beyond this cavern and claim Princess Zelda for my Dark Ascension.\", \"speed_ms\": 22, \"next_node\": null}]",
+      "2026-12-04T19:00:00Z"
+    ]
+  ]
+}

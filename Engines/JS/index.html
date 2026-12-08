@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sword Slasher RPG: Shadow Link's Awakening - Vanilla JS Parity Engine</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    body {
+      background-color: #000000;
+      color: #FFFFFF;
+      font-family: monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    header {
+      padding: 8px 16px;
+      text-align: center;
+      background: #09090b;
+      border-bottom: 2px solid #DE2626;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    h1 {
+      color: #DE2626;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: bold;
+    }
+    .subtitle {
+      color: #aaaaaa;
+      font-size: 10px;
+      margin-top: 2px;
+    }
+    #viewport-container {
+      position: relative;
+      margin: 6px auto;
+      border: 3px solid #DE2626;
+      box-shadow: 0 0 25px rgba(222, 38, 38, 0.4);
+      background: #050505;
+      width: 448px;
+      height: 448px;
+      max-width: 90vw;
+      max-height: 90vw;
+      aspect-ratio: 1 / 1;
+    }
+    canvas {
+      display: block;
+      image-rendering: pixelated;
+      width: 100%;
+      height: 100%;
+    }
+    #controls-bar {
+      margin-top: 4px;
+      font-size: 10px;
+      color: #888;
+      text-align: center;
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      z-index: 10;
+    }
+    .room-btn {
+      background: #18181b;
+      color: #f4f4f5;
+      border: 1px solid #3f3f46;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-family: monospace;
+      cursor: pointer;
+      font-size: 10px;
+      transition: all 0.15s;
+    }
+    .room-btn:hover {
+      border-color: #DE2626;
+    }
+    .room-btn.active {
+      background: #DE2626;
+      border-color: #f87171;
+      color: #fff;
+      font-weight: bold;
+    }
+    .badge {
+      background: #DE2626;
+      color: #FFF;
+      padding: 2px 6px;
+      font-weight: bold;
+      border-radius: 2px;
+    }
+
+    #gamepad-deck {
+      width: 100%;
+      max-width: 640px;
+      background: rgba(9, 9, 11, 0.95);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 6px 12px;
+      margin: 6px 0 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      flex-shrink: 0;
+      touch-action: none !important;
+    }
+    .joystick-outer {
+      position: relative;
+      width: 116px;
+      height: 116px;
+      background: #18181b;
+      border: 2px solid rgba(255,255,255,0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none !important;
+      cursor: pointer;
+      transition: border-color 0.1s, box-shadow 0.1s;
+    }
+    .joystick-outer.active {
+      border-color: #DE2626;
+      box-shadow: 0 0 16px rgba(222,38,38,0.45);
+    }
+    .joystick-knob {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      background: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(255,255,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: background 0.1s, border-color 0.1s, box-shadow 0.1s;
+    }
+    .joystick-core {
+      width: 18px;
+      height: 18px;
+      background: #000000;
+      border-radius: 50%;
+      border: 1px solid #71717a;
+      transition: background 0.1s, border-color 0.1s;
+    }
+    .joystick-knob.active,
+    .joystick-outer.active .joystick-knob {
+      background: #DE2626 !important;
+      border-color: #f87171 !important;
+      box-shadow: 0 0 18px rgba(222,38,38,0.9) !important;
+    }
+    .joystick-knob.active .joystick-core,
+    .joystick-outer.active .joystick-core {
+      background: #FFFFFF !important;
+      border-color: #FFFFFF !important;
+    }
+    
+    .center-pills {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: rgba(24, 24, 27, 0.85);
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+    }
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none !important;
+    }
+    .pill-btn {
+      width: 32px;
+      height: 10px;
+      background: #FFFFFF;
+      border: 1px solid #FFFFFF;
+      border-radius: 8px;
+      transform: rotate(-15deg);
+      cursor: pointer;
+      touch-action: none !important;
+      transition: background 0.08s, border-color 0.08s, box-shadow 0.08s;
+    }
+    .pill-row:active .pill-btn,
+    .pill-btn:active,
+    .pill-btn.active {
+      background: #DE2626 !important;
+      border-color: #f87171 !important;
+      box-shadow: 0 0 10px rgba(222,38,38,0.85) !important;
+    }
+    .pill-label {
+      font-size: 8px;
+      font-weight: bold;
+      color: #a1a1aa;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      pointer-events: none;
+      transition: color 0.08s;
+    }
+    .pill-row:active .pill-label,
+    .pill-row.active .pill-label {
+      color: #DE2626 !important;
+    }
+    
+    .action-cluster {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      background: rgba(24, 24, 27, 0.85);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none !important;
+    }
+    .act-btn {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 900;
+      color: #000000;
+      background: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      box-shadow: 0 4px 12px rgba(255,255,255,0.25);
+      transition: transform 0.08s, background 0.08s, color 0.08s, border-color 0.08s, box-shadow 0.08s;
+      touch-action: none !important;
+    }
+    .btn-x { top: 2px; left: 42px; }
+    .btn-y { top: 42px; left: 2px; }
+    .btn-b { bottom: 2px; left: 42px; }
+    .btn-a { top: 42px; right: 2px; }
+    .act-btn:active,
+    .act-btn.active {
+      background: #DE2626 !important;
+      color: #FFFFFF !important;
+      border-color: #f87171 !important;
+      box-shadow: 0 0 18px rgba(222,38,38,0.9) !important;
+      transform: scale(0.92);
+    }
+
+    footer {
+      background: #09090b;
+      border-top: 1px solid #27272a;
+      padding: 6px 16px;
+      font-size: 10px;
+      color: #71717a;
+      text-align: center;
+      width: 100%;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Sword Slasher RPG: Shadow Link's Awakening</h1>
+      <div class="subtitle">Vanilla JavaScript Parity Engine Mirror · Powered by <span class="badge">BEJSON 105</span></div>
+    </div>
+    <div style="font-size: 11px; color: #10b981; font-weight: bold;">
+      ● PARITY RUNNING
+    </div>
+  </header>
+
+  <div id="viewport-container">
+    <canvas id="gameCanvas" width="448" height="448"></canvas>
+    <div id="debug-mode-badge" style="display: none; position: absolute; top: 12px; left: 12px; background: rgba(245, 158, 11, 0.25); border: 1px solid rgba(245, 158, 11, 0.7); color: #fcd34d; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 4px; z-index: 20; pointer-events: none; font-family: monospace;">
+      ● DEBUG DOMAIN
+    </div>
+  </div>
+
+  <!-- SELECT: System & Debug Mode Overlay -->
+  <div id="select-menu-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(4px); z-index: 999; align-items: center; justify-content: center;">
+    <div style="background: #09090b; border: 2px solid #3f3f46; border-radius: 12px; width: 90%; max-width: 420px; padding: 20px; box-shadow: 0 0 35px rgba(0,0,0,0.9); display: flex; flex-direction: column; gap: 14px; font-family: monospace; color: #fff;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #27272a; padding-bottom: 10px;">
+        <span style="font-weight: bold; font-size: 13px; color: #f4f4f5; letter-spacing: 0.05em;">SYSTEM & DEBUG SETTINGS</span>
+        <button id="btn-close-select-menu" style="background: #27272a; border: 1px solid #3f3f46; color: #a1a1aa; border-radius: 6px; padding: 3px 8px; font-size: 12px; cursor: pointer;">✕</button>
+      </div>
+
+      <div style="background: #18181b; border: 1px solid #27272a; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div style="font-size: 12px; font-weight: bold; color: #fbbf24;">DEBUG MODE SWITCH</div>
+            <div style="font-size: 10px; color: #71717a; font-family: sans-serif; margin-top: 2px;">Separate debug testing room from real game world</div>
+          </div>
+          <button id="btn-toggle-debug" style="background: #27272a; border: 1px solid #52525b; color: #e4e4e7; border-radius: 6px; padding: 6px 14px; font-size: 11px; font-weight: bold; cursor: pointer; font-family: monospace; transition: all 0.2s;">
+            DEBUG: OFF
+          </button>
+        </div>
+        <div style="background: #09090b; border: 1px solid #27272a; border-radius: 6px; padding: 8px 12px; font-size: 11px; display: flex; justify-content: space-between; align-items: center;">
+          <span style="color: #71717a;">ACTIVE REALM:</span>
+          <span id="label-active-realm" style="color: #34d399; font-weight: bold;">🗡️ [GAME WORLD 1] SHADOW CAVE</span>
+        </div>
+
+        <!-- Unified Debug Menu Parity Utilities -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 2px;">
+          <button id="btn-toggle-god" style="background: #09090b; border: 1px solid #3f3f46; color: #e4e4e7; border-radius: 6px; padding: 6px 4px; font-size: 10px; font-weight: bold; cursor: pointer; font-family: monospace;">GOD: OFF</button>
+          <button id="btn-debug-heal" style="background: #09090b; border: 1px solid #3f3f46; color: #ffffff; border-radius: 6px; padding: 6px 4px; font-size: 10px; font-weight: bold; cursor: pointer; font-family: monospace;">FULL HEAL</button>
+          <button id="btn-debug-refill" style="background: #09090b; border: 1px solid #3f3f46; color: #ffffff; border-radius: 6px; padding: 6px 4px; font-size: 10px; font-weight: bold; cursor: pointer; font-family: monospace;">REFILL AMMO</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;">
+          <button id="btn-warp-debug" style="background: #09090b; border: 1px solid #3f3f46; color: #d4d4d8; border-radius: 6px; padding: 5px 4px; font-size: 9px; cursor: pointer; font-family: monospace;">DEBUG ROOM</button>
+          <button id="btn-warp-cave" style="background: #09090b; border: 1px solid #3f3f46; color: #d4d4d8; border-radius: 6px; padding: 5px 4px; font-size: 9px; cursor: pointer; font-family: monospace;">SHADOW CAVE</button>
+          <button id="btn-warp-overworld" style="background: #09090b; border: 1px solid #3f3f46; color: #d4d4d8; border-radius: 6px; padding: 5px 4px; font-size: 9px; cursor: pointer; font-family: monospace;">OVERWORLD</button>
+          <button id="btn-warp-castle" style="background: #09090b; border: 1px solid #DE2626; color: #ffffff; border-radius: 6px; padding: 5px 4px; font-size: 9px; cursor: pointer; font-family: monospace;">CASTLE 0x38</button>
+        </div>
+        <div id="debug-status-msg" style="display: none; background: #000000; border: 1px solid #DE2626; color: #ffffff; border-radius: 4px; padding: 5px 8px; font-size: 10px; font-family: monospace;"></div>
+      </div>
+
+      <button id="btn-resume-game" style="background: #DE2626; border: none; color: #fff; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 11px; cursor: pointer; font-family: monospace; letter-spacing: 0.05em; margin-top: 4px;">
+        RESUME GAME [SELECT / ESC]
+      </button>
+    </div>
+  </div>
+
+  <!-- START: Inventory Sub-Screen Overlay (React SubScreenOverlay Parity) -->
+  <div id="subscreen-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.90); backdrop-filter: blur(5px); z-index: 998; align-items: center; justify-content: center; padding: 12px;">
+    <div style="background: #000000; border: 2px solid #DE2626; border-radius: 10px; width: 92%; max-width: 440px; padding: 16px; box-shadow: 0 0 32px rgba(222,38,38,0.45); display: flex; flex-direction: column; gap: 12px; font-family: monospace; color: #ffffff;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #27272a; padding-bottom: 8px;">
+        <span style="font-weight: bold; font-size: 13px; letter-spacing: 0.06em;">INVENTORY SUB-SCREEN [START]</span>
+        <button id="btn-close-subscreen" style="background: #18181b; border: 1px solid #3f3f46; color: #ffffff; border-radius: 6px; padding: 3px 8px; font-size: 12px; cursor: pointer;">✕</button>
+      </div>
+      <div style="display: flex; gap: 6px;">
+        <button id="tab-subscreen-yitems" style="flex: 1; background: #DE2626; color: #ffffff; border: 1px solid #DE2626; border-radius: 6px; padding: 6px; font-size: 11px; font-weight: bold; cursor: pointer; font-family: monospace;">Y-ITEMS</button>
+        <button id="tab-subscreen-gear" style="flex: 1; background: #18181b; color: #a1a1aa; border: 1px solid #3f3f46; border-radius: 6px; padding: 6px; font-size: 11px; font-weight: bold; cursor: pointer; font-family: monospace;">EQUIPMENT</button>
+      </div>
+      <div id="subscreen-counters" style="display: flex; justify-content: space-between; background: #09090b; border: 1px solid #27272a; border-radius: 6px; padding: 6px 10px; font-size: 11px; color: #ffffff;"></div>
+      <div id="subscreen-body" style="display: flex; flex-direction: column; gap: 8px; min-height: 140px;"></div>
+      <button id="btn-close-subscreen-bottom" style="background: #DE2626; border: none; color: #ffffff; padding: 9px; border-radius: 6px; font-weight: bold; font-size: 11px; cursor: pointer; font-family: monospace;">CLOSE INVENTORY [START / ESC]</button>
+    </div>
+  </div>
+
+  <!-- X-BUTTON: Context-Sensitive Spatial World Map Overlay (8x8 Overworld Mode 7 & Supertile 0x00 4-Quadrant Map) -->
+  <div id="spatial-map-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.90); backdrop-filter: blur(6px); z-index: 1000; align-items: center; justify-content: center; padding: 12px;">
+    <div style="background: #09090b; border: 4px solid #DE2626; border-radius: 12px; width: 100%; max-width: 640px; padding: 16px; box-shadow: 0 0 35px rgba(222,38,38,0.7); display: flex; flex-direction: column; gap: 12px; font-family: monospace; color: #fff;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #27272a; padding-bottom: 10px; gap: 8px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span id="spatial-map-badge" style="background: #DE2626; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 900; letter-spacing: 0.05em;">SUPERTILE MAP</span>
+          <span id="spatial-map-subtitle" style="font-size: 11px; color: #a1a1aa; font-weight: bold;">SUPERTILE 0x00 · SHADOW CAVE (HOME BASE)</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <button id="btn-spatial-toggle-domain" style="background: #18181b; border: 1px solid rgba(245,158,11,0.6); color: #fbbf24; border-radius: 6px; padding: 4px 10px; font-size: 10px; font-weight: bold; cursor: pointer; font-family: monospace;">
+            VIEW 8x8 OVERWORLD
+          </button>
+          <button id="btn-spatial-close-top" style="background: #27272a; border: 1px solid #3f3f46; color: #d4d4d8; border-radius: 6px; padding: 4px 8px; font-size: 12px; cursor: pointer;">✕</button>
+        </div>
+      </div>
+
+      <div id="spatial-map-toolbar" style="background: rgba(24,24,27,0.9); border: 1px solid #27272a; border-radius: 6px; padding: 6px 10px; font-size: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+        <div id="spatial-map-stats" style="display: flex; gap: 12px; flex-wrap: wrap; color: #a1a1aa;"></div>
+        <button id="btn-spatial-toggle-tilt" style="display: none; background: #09090b; border: 1px solid #3f3f46; color: #e4e4e7; border-radius: 4px; padding: 2px 8px; font-size: 9px; font-weight: bold; cursor: pointer; font-family: monospace;">
+          PERSPECTIVE: MODE 7 TILT
+        </button>
+      </div>
+
+      <div id="spatial-map-body" style="background: #18181b; border: 2px solid #27272a; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;"></div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #27272a; padding-top: 10px; font-size: 10px; color: #a1a1aa; flex-wrap: wrap; gap: 8px;">
+        <span id="spatial-map-footer-coords">WORLD POS: (256, 256) · METATILE: (16, 16)</span>
+        <div style="display: flex; gap: 8px;">
+          <button id="btn-spatial-warp-home" style="background: #18181b; border: 1px solid rgba(245,158,11,0.7); color: #fbbf24; border-radius: 6px; padding: 5px 10px; font-size: 9px; font-weight: bold; cursor: pointer; font-family: monospace;">
+            WARP: SHADOW CAVE (HOME)
+          </button>
+          <button id="btn-spatial-close-bottom" style="background: #DE2626; border: none; color: #fff; border-radius: 6px; padding: 5px 12px; font-size: 9px; font-weight: bold; cursor: pointer; font-family: monospace;">
+            CLOSE [X]
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="controls-bar" style="display: none;">
+    <span style="color: #fbbf24; font-weight: bold; align-self: center;">DOMAIN:</span>
+    <button id="btn-room-debug" class="room-btn">🔧 Debug Chamber [1]</button>
+    <button id="btn-room-sanctuary" class="room-btn active">🏠 Shadow Cave (Home) [2]</button>
+    <button id="btn-room-cavern" class="room-btn">🗺️ Overworld 8x8 Grid [3]</button>
+    <button id="btn-room-courtyard" class="room-btn">🧭 Sector 0x1B Threshold [4]</button>
+  </div>
+
+  <div id="gamepad-deck">
+    <div id="joystick" class="joystick-outer">
+      <div id="joystick-knob" class="joystick-knob">
+        <div class="joystick-core"></div>
+      </div>
+    </div>
+
+    <div class="center-pills">
+      <div id="row-start" class="pill-row">
+        <button id="btn-start" class="pill-btn"></button>
+        <span class="pill-label">START</span>
+      </div>
+      <div id="row-select" class="pill-row">
+        <button id="btn-select" class="pill-btn"></button>
+        <span class="pill-label">SELECT</span>
+      </div>
+    </div>
+
+    <div class="action-cluster">
+      <button id="btn-x" class="act-btn btn-x">X</button>
+      <button id="btn-y" class="act-btn btn-y">Y</button>
+      <button id="btn-b" class="act-btn btn-b">B</button>
+      <button id="btn-a" class="act-btn btn-a">A</button>
+    </div>
+  </div>
+
+  <footer>
+    Author: Elton Boehnen · boehnenelton2024@gmail.com · Vanilla JS Parity Simulation Engine
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
